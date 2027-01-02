@@ -1,7 +1,10 @@
-import { z } from "zod";
+import { createUserSchema } from "../modules/user/user.validation";
 
-const nameSchema = z.string();
+const result = createUserSchema.safeParse({
+	name: "Rakeeb Hasan",
+	age: 26,
+	email: "rakeebhasan@gmail.com",
+	role: "admin",
+});
 
-const result = nameSchema.safeParse(5698);
-
-console.log(result.error);
+console.log(result);
